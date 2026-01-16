@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FocusZen</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #89f7fe, #66a6ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .app {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      width: 300px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    #timer {
+      font-size: 40px;
+      margin: 20px 0;
+    }
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background: #66a6ff;
+      color: white;
+      font-size: 16px;
+    }
+    .quote {
+      margin-top: 20px;
+      font-style: italic;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <h1>FocusZen</h1>
+  <p>Stay focused. Stay calm.</p>
+
+  <div id="timer">25:00</div>
+
+  <button onclick="startTimer()">Start</button>
+  <button onclick="resetTimer()">Reset</button>
+
+  <div class="quote" id="quote">
+    "Small steps every day."
+  </div>
+</div>
+
+<script>
+  let time = 25 * 60;
+  let interval;
+
+  const quotes = [
+    "Small steps every day.",
+    "Focus on progress, not perfection.",
+    "You got this 💪",
+    "Discipline beats motivation.",
+    "One task at a time."
+  ];
+
+  function updateTimer() {
+    let minutes = Math.floor(time / 60);
+    let seconds = time % 60;
+    document.getElementById("timer").innerText =
+      `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+  }
+
+  function startTimer() {
+    if (interval) return;
+    interval = setInterval(() => {
+      time--;
+      updateTimer();
+      if (time <= 0) {
+        clearInterval(interval);
+        interval = null;
+        document.getElementById("quote").innerText =
+          quotes[Math.floor(Math.random() * quotes.length)];
+      }
+    }, 1000);
+  }
+
+  function resetTimer() {
+    clearInterval(interval);
+    interval = null;
+    time = 25 * 60;
+    updateTimer();
+  }
+</script>
+
+</body>
+</html>
